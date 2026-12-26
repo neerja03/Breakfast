@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Royal Breakfast agreement 👑</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 12px;
+  background: linear-gradient(135deg,#fff4ed,#fff8e8,#fce8ee);
+  font-family: Georgia, serif;
+  color: #624535;
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+  background: #fffdf7;
+  border: 2px solid #d9b66c;
+  border-radius: 22px;
+  padding: 23px 19px;
+  box-shadow: 0 8px 25px #8b624522;
+}
+
+h1 {
+  text-align: center;
+  color: #a87932;
+  font-size: 27px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: #a17e69;
+}
+
+.crown {
+  text-align: center;
+  font-size: 48px;
+}
+
+h2 {
+  color: #ad7840;
+  font-size: 19px;
+  margin-top: 25px;
+}
+
+.intro {
+  text-align: center;
+  line-height: 1.7;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d9bd91;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #fffaf3;
+  margin-top: 8px;
+}
+
+.promise {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 8px;
+  border-bottom: 1px solid #f0e5d4;
+  line-height: 1.5;
+}
+
+.promise input {
+  width: 19px;
+  height: 19px;
+  accent-color: #bd8a45;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.signature-box {
+  border: 2px dashed #cba66a;
+  border-radius: 12px;
+  background: #fffaf3;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 160px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.hint {
+  text-align: center;
+  font-size: 12px;
+  color: #a58b70;
+  padding: 7px;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.clear {
+  background: #f5e6d8;
+  color: #815d40;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.sign {
+  background: linear-gradient(120deg,#d5a64d,#f1d18c);
+  color: #53371e;
+  width: 100%;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+#certificate {
+  display: none;
+  margin-top: 25px;
+  padding: 18px;
+  border: 3px double #c59a50;
+  border-radius: 15px;
+  background: #fffaf0;
+  text-align: center;
+  line-height: 1.7;
+}
+
+#certificate h2 {
+  font-size: 23px;
+}
+
+#savedSignature {
+  max-width: 100%;
+  height: 75px;
+  object-fit: contain;
+}
+
+.date {
+  font-size: 12px;
+  color: #947c61;
+}
+
+footer {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 12px;
+  color: #a88b70;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="crown">👑</div>
+
+  <h1>THE ROYAL BREAKFAST AGREEMENT</h1>
+
+  <p class="subtitle">
+    OFFICIAL BABY BEAR BREAKFAST AGREEMENT
+  </p>
+
+  <hr style="border:0;border-top:1px solid #e7d3aa;margin:20px 0">
+
+  <div class="intro">
+    This royal agreement is between
+
+    <p><b>Princess Neeraja ❤️</b></p>
+
+    and
+
+    <p><b>Prince Bharathi 🧸</b></p>
+
+    The Prince is hereby requested to promise
+    that he will nrver skip his breakfast hereafter!
+  </div>
+
+  <h2>👑 Prince's Details</h2>
+
+  <label>Enter your royal name:</label>
+
+  <input type="text" id="princeName"
+  value=""
+  placeholder="Enter your name">
+
+  <h2>🥞 My Royal Promises</h2>
+
+  <p>Please read and accept every promise.</p>
+
+  <label class="promise">
+    <input type="checkbox" class="pledge">
+    I promise not to skip breakfast.
+  </label>
+
+  <label class="promise">
+    <input type="checkbox" class="pledge">
+    I will eat a proper breakfast every morning.
+  </label>
+
+  <label class="promise">
+    <input type="checkbox" class="pledge">
+    I will keep breakfast essentials at home.
+  </label>
+  
+  <label class="promise">
+    <input type="checkbox" class="pledge">
+    I will take care of my health even when Princess is not around.
+  </label>
+
+  <h2>✍️ Royal Signature</h2>
+
+  <p>Sign below using your finger:</p>
+
+  <div class="signature-box">
+    <canvas id="signature"></canvas>
+    <div class="hint">Draw your royal signature here ✨</div>
+  </div>
+
+  <button class="clear" onclick="clearSignature()">
+    Clear Signature ↺
+  </button>
+
+  <button class="sign" onclick="signContract()">
+    👑 I SOLEMNLY PROMISE
+  </button>
+
+  <div id="certificate">
+
+    <div style="font-size:45px">🏆</div>
+
+    <h2>ROYAL CONTRACT SIGNED!</h2>
+
+    <p>
+      Congratulations,
+      <b id="certName"></b>!
+    </p>
+
+    <p>
+      You have officially promised Princess Neeraja
+      to take care of your breakfast and health.
+    </p>
+
+    <h3>🥞 THE ROYAL RULES APPLY!</h3>
+
+    <p>
+      Repeated intentional breakfast skipping
+      may result in punishments:
+    </p>
+
+    <p>
+      🥞 voice note explaining why taking care of himself is important to her.<br>
+      ❤️ Send a romantic apology letter <br>
+      🧸 Royal breakfast Quiz
+    </p>
+
+    <p><b>Prince's Official Signature:</b></p>
+
+    <img id="savedSignature" alt="Prince's signature">
+
+    <p class="date" id="signedDate"></p>
+
+    <hr style="border:0;border-top:1px solid #d9bd91">
+
+    <h3>❤️ APPROVED BY PRINCESS NEERAJA</h3>
+
+    <p style="font-style:italic">
+      "Your health matters to me.
+      Please take care of yourself, my Baby Bear."
+    </p>
+
+    <button class="sign" onclick="window.print()">
+      🖨️ Save / Print Certificate
+    </button>
+
+  </div>
+
+  <footer>
+    Made with love by Princess Neeraja ❤️<br>
+    Royal Breakfast Court • 2026
+  </footer>
+
+</div>
+
+<script>
+
+const canvas = document.getElementById("signature");
+const ctx = canvas.getContext("2d");
+
+let drawing = false;
+let hasSigned = false;
+
+function setupCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const ratio = window.devicePixelRatio || 1;
+
+  canvas.width = rect.width * ratio;
+  canvas.height = 160 * ratio;
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.strokeStyle = "#65452e";
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+}
+
+setupCanvas();
+
+function getPosition(e) {
+  const rect = canvas.getBoundingClientRect();
+
+  return {
+    x: e.clientX - rect.left,
+    y: e.clientY - rect.top
+  };
+}
+
+canvas.addEventListener("pointerdown", function(e) {
+  e.preventDefault();
+  drawing = true;
+  hasSigned = true;
+  canvas.setPointerCapture(e.pointerId);
+
+  const pos = getPosition(e);
+  ctx.beginPath();
+  ctx.moveTo(pos.x, pos.y);
+});
+
+canvas.addEventListener("pointermove", function(e) {
+  if (!drawing) return;
+  e.preventDefault();
+
+  const pos = getPosition(e);
+  ctx.lineTo(pos.x, pos.y);
+  ctx.stroke();
+});
+
+canvas.addEventListener("pointerup", function() {
+  drawing = false;
+});
+
+canvas.addEventListener("pointercancel", function() {
+  drawing = false;
+});
+
+function clearSignature() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  hasSigned = false;
+}
+
+function signContract() {
+
+  const name = document.getElementById("princeName").value.trim();
+
+  const promises = document.querySelectorAll(".pledge");
+
+  const allAccepted = Array.from(promises)
+    .every(item => item.checked);
+
+  if (!name) {
+    alert("Please enter your royal name!");
+    return;
+  }
+
+  if (!allAccepted) {
+    alert("Prince must accept all royal promises!");
+    return;
+  }
+
+  if (!hasSigned) {
+    alert("Prince must sign the contract first!");
+    return;
+  }
+
+  document.getElementById("certName").textContent = name;
+
+  document.getElementById("savedSignature").src =
+    canvas.toDataURL("image/png");
+
+  document.getElementById("signedDate").textContent =
+    "Signed on: " + new Date().toLocaleString();
+
+  document.getElementById("certificate").style.display = "block";
+
+  document.getElementById("certificate")
+    .scrollIntoView({behavior:"smooth"});
+
+}
+
+</script>
+
+</body>
+</html>
